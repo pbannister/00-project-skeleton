@@ -1,17 +1,17 @@
 #!/bin/sh
 #
 # project_helpers.sh: project-owned helpers for the tests in tests/ and
-# rules.out/tests/.
+# common.in/tests/.
 #
-# Sourced by rules.out/tests/lib/test_helpers.sh when present; never executed.
+# Sourced by common.in/tests/lib/test_helpers.sh when present; never executed.
 #
 # Working files for a test go under tests.out/, never under /tmp, and each test
 # owns exactly one subdirectory of it, named after the test. See
-# rules.out/prompts/01-contract.md section 7.
+# common.in/prompts/01-contract.md section 7.
 
 test_output_directory() {
     directory_caller=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-    if [ "$(basename -- "$(dirname -- "$directory_caller")")" = 'rules.out' ]; then
+    if [ "$(basename -- "$(dirname -- "$directory_caller")")" = 'common.in' ]; then
         directory_repository=$(CDPATH= cd -- "$directory_caller/../.." && pwd)
     else
         directory_repository=$(CDPATH= cd -- "$directory_caller/.." && pwd)

@@ -1,7 +1,7 @@
 #!/bin/sh
 #
 # Rules-pin test: this project pins a shared-rules bundle in rules.lock, imports
-# it into rules.out/ (gitignored), and passes rules.out/scripts/rules-check.sh.
+# it into common.in/ (gitignored), and passes common.in/scripts/rules-check.sh.
 #
 # Tier: repository state.
 set -eu
@@ -16,7 +16,7 @@ fail() {
 
 FILE_LOCK="$REPOSITORY_ROOT/rules.lock"
 SCRIPT_IMPORT="$REPOSITORY_ROOT/scripts/rules-import.sh"
-SCRIPT_CHECK="$REPOSITORY_ROOT/rules.out/scripts/rules-check.sh"
+SCRIPT_CHECK="$REPOSITORY_ROOT/common.in/scripts/rules-check.sh"
 
 # 1. The pin and the importer exist, and importing populates the gate.
 [ -f "$FILE_LOCK" ] || fail 'no rules.lock: this project does not pin a shared-rules bundle'
@@ -24,7 +24,7 @@ SCRIPT_CHECK="$REPOSITORY_ROOT/rules.out/scripts/rules-check.sh"
 
 sh "$SCRIPT_IMPORT" "$REPOSITORY_ROOT" --quiet \
     || fail 'scripts/rules-import.sh failed'
-[ -f "$SCRIPT_CHECK" ] || fail 'no rules.out/scripts/rules-check.sh after import'
+[ -f "$SCRIPT_CHECK" ] || fail 'no common.in/scripts/rules-check.sh after import'
 
 # 2. The pin is a version of the shape 00-project-rules issues (<date>.<counter>),
 #    with bundle and manifest SHA-256 digests.

@@ -4,18 +4,18 @@
 - This file `README.md` is located at the root of the project structure.
 
 A coding agent begins at `AGENTS.md`, the tool-neutral entry point.
-Shared rules are imported from a versioned bundle into `rules.out/` (not version-controlled) per `rules.lock`, keeping `prompts/` strictly for project-specific rules, features, tasks, episodes, and glossary terms.
-The mandatory load order is in `rules.out/prompts/02-workflow.md` section 1:
+Shared rules are imported from a versioned bundle into `common.in/` (not version-controlled) per `rules.lock`, keeping `prompts/` strictly for project-specific rules, features, tasks, episodes, and glossary terms.
+The mandatory load order is in `common.in/prompts/02-workflow.md` section 1:
 
-- `rules.out/prompts/01-contract.md` defines the interaction, authority, and safety rules.
-- `rules.out/prompts/02-workflow.md` defines the execution sequence for every task.
-- `rules.out/prompts/03-conventions.md` defines formatting and repository conventions.
+- `common.in/prompts/01-contract.md` defines the interaction, authority, and safety rules.
+- `common.in/prompts/02-workflow.md` defines the execution sequence for every task.
+- `common.in/prompts/03-conventions.md` defines formatting and repository conventions.
 
-- The LLM must follow the workflow defined in `rules.out/prompts/02-workflow.md` for every task.
+- The LLM must follow the workflow defined in `common.in/prompts/02-workflow.md` for every task.
 
 Human contributors should begin by reading:
 
-- `rules.out/prompts/README.md` (run `make rules` or `make test` first on a fresh checkout)
+- `common.in/prompts/README.md` (run `make rules` or `make test` first on a fresh checkout)
 - `documents/README.md`
 
 Note there are rules meant only to constrain Aider behavior:
@@ -26,19 +26,19 @@ Project-specific features are defined in `prompts/features/` and implemented in 
 
 ## Top-Level Map
 
-The directories and their purposes are listed in `rules.out/prompts/01-contract.md` section 7; this map names only the root files and the points that need explaining.
+The directories and their purposes are listed in `common.in/prompts/01-contract.md` section 7; this map names only the root files and the points that need explaining.
 
 - `README.md` is the project overview.
-- `AGENTS.md` is the coding-agent entry point; it points at `rules.out/prompts/` and `prompts/` and defines no rule.
-- `rules.lock` pins the versioned shared-rules bundle unpacked into `rules.out/` by `scripts/rules-import.sh`.
+- `AGENTS.md` is the coding-agent entry point; it points at `common.in/prompts/` and `prompts/` and defines no rule.
+- `rules.lock` pins the versioned shared-rules bundle unpacked into `common.in/` by `scripts/rules-import.sh`.
 - `TODO.md` tracks pending and completed project tasks.
-- `rules.out/evals/README.md` describes the behavioral evaluation cases, scored by hand.
+- `common.in/evals/README.md` describes the behavioral evaluation cases, scored by hand.
 - `tools/aider-rules.md` is used only with Aider.
 - `Makefile` drives bundle import (`make rules`), the build (`make build`), the tests (`make test`), and cleanup (`make clean`).
 
 ## Project Settings
 
-- Automatic task commits: enabled (see `rules.out/prompts/02-workflow.md` §7.1). A derived project that owns its commits sets this to disabled.
+- Automatic task commits: enabled (see `common.in/prompts/02-workflow.md` §7.1). A derived project that owns its commits sets this to disabled.
 
 ## Worked Example
 
@@ -59,7 +59,7 @@ The repository includes one worked example that exercises the whole workflow:
 
 - A project derived from this skeleton publishes the standard page set
   (status, dashboard, condensed todo/prompts/documents) per
-  `rules.out/prompts/features/02-project-pages.md` and
+  `common.in/prompts/features/02-project-pages.md` and
   `documents/06-project-pages.md`.
 - `make site` builds the full set (`scripts/site-build.sh` +
   `scripts/site-condense.sh`).
@@ -70,20 +70,20 @@ The repository includes one worked example that exercises the whole workflow:
 ## Starting a New Project from this Skeleton
 
 - Copy the repository, then decide what to keep, trim, or repurpose.
-- Run `make rules` (or `make test`) to unpack the pinned shared-rules bundle into `rules.out/`.
+- Run `make rules` (or `make test`) to unpack the pinned shared-rules bundle into `common.in/`.
 - Review `prompts/features/` and trim features the project does not need.
 - Replace the placeholder `site.in/index.txt` and `site.in/dashboard.txt` with the project's own pages, and replace the `index` case in `scripts/site-build.sh` `page_title()`; a published placeholder describes a project that does not exist.
 - Declare owner privacy boundaries (off-limits content) in the README or a dedicated document; the LLM treats them as authoritative scope exclusions.
-- Adopt the test tiers in `rules.out/prompts/02-workflow.md`; declare live-state tests and their prerequisites.
-- Use records for outcomes, incidents, and handoffs; see `rules.out/records/README.md`.
+- Adopt the test tiers in `common.in/prompts/02-workflow.md`; declare live-state tests and their prerequisites.
+- Use records for outcomes, incidents, and handoffs; see `common.in/records/README.md`.
 - Choose the concurrency model: git worktrees for parallel multi-thread development, checkpoint and handoff records for serial work against live systems.
 - Delete this "Starting a New Project from this Skeleton" section from the derived project; it does not apply there.
 - See `documents/04-lessons-from-homelab.md` for the lessons that shaped these rules.
 
 ## Keeping Current with Shared Rules
 
-- A project pins a versioned bundle of shared rules in `rules.lock`, unpacks it into `rules.out/` (gitignored) via `scripts/rules-import.sh`, and verifies integrity with `rules.out/scripts/rules-check.sh` during `make test`.
-- Customize by extending: a project-specific rule goes in `prompts/10-project.md`, and an override in `prompts/20-deviations.md` quotes the shared line it replaces from `rules.out/...` so a later version detects when the override has gone stale.
+- A project pins a versioned bundle of shared rules in `rules.lock`, unpacks it into `common.in/` (gitignored) via `scripts/rules-import.sh`, and verifies integrity with `common.in/scripts/rules-check.sh` during `make test`.
+- Customize by extending: a project-specific rule goes in `prompts/10-project.md`, and an override in `prompts/20-deviations.md` quotes the shared line it replaces from `common.in/...` so a later version detects when the override has gone stale.
 - Upgrading to a new bundle version is a task: run `00-project-rules/tools/rules-pin.sh`, review what changed, and record the outcome under `records/`.
 
 ## Canonical Files
@@ -98,7 +98,7 @@ The following filenames are canonical and must not be renamed or duplicated with
 - `.gitignore`
 - `rules.lock`
 
-Tool-specific root files (for example `.aider.conf.yml`, `.aiderignore`) are permitted when a file under `tools/` declares them; see `rules.out/prompts/01-contract.md` section 7.
+Tool-specific root files (for example `.aider.conf.yml`, `.aiderignore`) are permitted when a file under `tools/` declares them; see `common.in/prompts/01-contract.md` section 7.
 
 ## License
 

@@ -1,7 +1,7 @@
 #!/bin/sh
 #
 # tests-run.sh: import the pinned shared-rules bundle when needed, then run
-# every test in tests/ and rules.out/tests/ in lexical order by basename and
+# every test in tests/ and common.in/tests/ in lexical order by basename and
 # report a summary.
 # Invoked by `npm test`, which the top-level Makefile calls via `make test`.
 #
@@ -23,13 +23,13 @@ echo "tests-run: log: $FILE_LOG" | tee -a "$FILE_LOG"
 if [ -f "$REPOSITORY_ROOT/rules.lock" ] && [ -f "$REPOSITORY_ROOT/scripts/rules-import.sh" ]; then
     if ! output_import=$(sh "$REPOSITORY_ROOT/scripts/rules-import.sh" "$REPOSITORY_ROOT" --quiet 2>&1); then
         printf '%s\n' "$output_import" | tee -a "$FILE_LOG" >&2
-        echo 'tests-run: FAILED (could not import shared rules into rules.out/)' | tee -a "$FILE_LOG" >&2
+        echo 'tests-run: FAILED (could not import shared rules into common.in/)' | tee -a "$FILE_LOG" >&2
         exit 1
     fi
 fi
 
 LIST_TESTS=$(
-    for candidate in "$REPOSITORY_ROOT"/tests/*.sh "$REPOSITORY_ROOT"/rules.out/tests/*.sh; do
+    for candidate in "$REPOSITORY_ROOT"/tests/*.sh "$REPOSITORY_ROOT"/common.in/tests/*.sh; do
         [ -f "$candidate" ] || continue
         printf '%s\t%s\n' "$(basename -- "$candidate")" "$candidate"
     done | LC_ALL=C sort -k1,1 | cut -f2
@@ -49,7 +49,7 @@ for file_test in $LIST_TESTS; do
     fi
     if [ "$status_test" -eq 0 ]; then
         echo "PASS $name_test" | tee -a "$FILE_LOG"
-        # A passing test removes its working directory (rules.out/prompts/01-contract.md section 7).
+        # A passing test removes its working directory (common.in/prompts/01-contract.md section 7).
         name_stem=$(basename "$file_test" .sh)
         if [ -e "$REPOSITORY_ROOT/tests.out/$name_stem" ]; then
             echo "tests-run: $name_test passed but left tests.out/$name_stem" | tee -a "$FILE_LOG" >&2
@@ -62,12 +62,12 @@ for file_test in $LIST_TESTS; do
 done
 
 # Working directories: tests.out/ may hold only one subdirectory per test, named
-# after that test (rules.out/prompts/01-contract.md section 7).
+# after that test (common.in/prompts/01-contract.md section 7).
 for entry_output in "$REPOSITORY_ROOT"/tests.out/*/; do
     [ -d "$entry_output" ] || continue
     name_output=$(basename "$entry_output")
     if [ ! -f "$REPOSITORY_ROOT/tests/$name_output.sh" ] \
-            && [ ! -f "$REPOSITORY_ROOT/rules.out/tests/$name_output.sh" ]; then
+            && [ ! -f "$REPOSITORY_ROOT/common.in/tests/$name_output.sh" ]; then
         echo "tests-run: tests.out/$name_output has no test $name_output.sh" | tee -a "$FILE_LOG" >&2
         status_run=1
     fi

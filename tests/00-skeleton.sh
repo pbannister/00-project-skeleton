@@ -2,13 +2,13 @@
 #
 # Skeleton sanity test.
 # Verifies that every required repository directory and canonical root file
-# exists. The directory list is read from rules.out/prompts/01-contract.md
+# exists. The directory list is read from common.in/prompts/01-contract.md
 # section 7, not copied here, so the two cannot drift apart.
 set -eu
 
 REPOSITORY_ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 
-if [ ! -f "$REPOSITORY_ROOT/rules.out/prompts/01-contract.md" ] \
+if [ ! -f "$REPOSITORY_ROOT/common.in/prompts/01-contract.md" ] \
         && [ -f "$REPOSITORY_ROOT/scripts/rules-import.sh" ]; then
     sh "$REPOSITORY_ROOT/scripts/rules-import.sh" "$REPOSITORY_ROOT" --quiet
 fi
@@ -23,10 +23,10 @@ DIRECTORIES_REQUIRED=$(awk '
         next
     }
     inside && NF > 0 { exit }
-' "$REPOSITORY_ROOT/rules.out/prompts/01-contract.md")
+' "$REPOSITORY_ROOT/common.in/prompts/01-contract.md")
 
 if [ -z "$DIRECTORIES_REQUIRED" ]; then
-    echo "00-skeleton: no required directories found in rules.out/prompts/01-contract.md section 7" >&2
+    echo "00-skeleton: no required directories found in common.in/prompts/01-contract.md section 7" >&2
     exit 1
 fi
 

@@ -331,7 +331,7 @@ prompts_note=''
 if [ -f "$REPOSITORY_ROOT/rules.lock" ]; then
     pinned_rules=$(sed -n 's/^version = //p' "$REPOSITORY_ROOT/rules.lock" | head -n 1 | tr -d '[:space:]')
     if [ -n "$pinned_rules" ]; then
-        prompts_note="<p>Shared rules: pinned to <code>00-project-rules</code> v$(printf '%s' "$pinned_rules" | html_escape) (<code>rules.lock</code>, unpacked into <code>rules.out/</code>). Project-specific prompts are listed below.</p>"
+        prompts_note="<p>Shared rules: pinned to <code>00-project-rules</code> v$(printf '%s' "$pinned_rules" | html_escape) (<code>rules.lock</code>, unpacked into <code>common.in/</code>). Project-specific prompts are listed below.</p>"
     fi
 fi
 map_tree 'Prompts' "$REPOSITORY_ROOT/prompts" "$DIRECTORY_OUTPUT/prompts.html" "$prompts_note"

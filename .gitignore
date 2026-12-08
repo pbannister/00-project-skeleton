@@ -2,15 +2,15 @@
 .aider.chat.history.md
 .aider.input.history
 .aider.tags.cache.*
+common.in/*
 dataflow.out/*
 logs/*
-rules.out/*
 site.out/*
 tests.out/*
 
+!common.in/.gitkeep
 !dataflow.out/.gitkeep
 !logs/.gitkeep
-!rules.out/.gitkeep
 !site.out/.gitkeep
 !tests.out/.gitkeep
 

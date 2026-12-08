@@ -3,12 +3,12 @@
 # context-budget.sh: measure the always-loaded context and enforce the budget.
 #
 # The always-loaded context is the entry point plus the mandatory baseline that
-# rules.out/prompts/02-workflow.md section 1 lists. That section declares the
+# common.in/prompts/02-workflow.md section 1 lists. That section declares the
 # budget too, so the load list and its size limit have one home.
 #
-# Read-only when rules.out/ is present; imports rules.out/ first if rules.lock
-# exists and rules.out/ is not yet populated. Never blocks on standard input
-# (rules.out/prompts/03-conventions.md section 7.1).
+# Read-only when common.in/ is present; imports common.in/ first if rules.lock
+# exists and common.in/ is not yet populated. Never blocks on standard input
+# (common.in/prompts/03-conventions.md section 7.1).
 #
 # Usage: context-budget.sh [PROJECT_DIR]
 set -eu
@@ -16,20 +16,20 @@ set -eu
 DIRECTORY_SCRIPT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 PROJECT_ROOT=$(CDPATH= cd -- "${1:-"$DIRECTORY_SCRIPT/.."}" && pwd)
 
-if [ ! -f "$PROJECT_ROOT/rules.out/prompts/02-workflow.md" ] \
+if [ ! -f "$PROJECT_ROOT/common.in/prompts/02-workflow.md" ] \
         && [ -f "$PROJECT_ROOT/rules.lock" ] \
         && [ -f "$PROJECT_ROOT/scripts/rules-import.sh" ]; then
     sh "$PROJECT_ROOT/scripts/rules-import.sh" "$PROJECT_ROOT" --quiet
 fi
 
-if [ -f "$PROJECT_ROOT/rules.out/prompts/02-workflow.md" ]; then
-    FILE_WORKFLOW="$PROJECT_ROOT/rules.out/prompts/02-workflow.md"
+if [ -f "$PROJECT_ROOT/common.in/prompts/02-workflow.md" ]; then
+    FILE_WORKFLOW="$PROJECT_ROOT/common.in/prompts/02-workflow.md"
 else
     FILE_WORKFLOW="$PROJECT_ROOT/prompts/02-workflow.md"
 fi
 
 if [ ! -f "$FILE_WORKFLOW" ]; then
-    echo "context-budget: missing rules.out/prompts/02-workflow.md under: $PROJECT_ROOT" >&2
+    echo "context-budget: missing common.in/prompts/02-workflow.md under: $PROJECT_ROOT" >&2
     exit 2
 fi
 
@@ -44,7 +44,7 @@ budget=$(printf '%s' "$budget" | sed 's/^0*//')
 budget=${budget:-0}
 
 files=$(sed -n '/^Always load the mandatory baseline/,/^After the baseline/p' "$FILE_WORKFLOW" \
-    | sed -n 's/^- `\(\(rules\.out\/\)\{0,1\}prompts\/[^`]*\)`$/\1/p')
+    | sed -n 's/^- `\(\(common\.in\/\)\{0,1\}prompts\/[^`]*\)`$/\1/p')
 if [ -z "$files" ]; then
     echo 'context-budget: section 1 lists no baseline files' >&2
     exit 2

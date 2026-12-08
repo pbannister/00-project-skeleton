@@ -12,7 +12,7 @@ Implement the requirements in `prompts/features/01-site-build.md` within the fil
 
 ## TASK-CONTEXT
 <note>
-The authoritative requirements are `prompts/features/01-site-build.md`; the conventions are `rules.out/prompts/03-conventions.md`. This task is the worked example for the project skeleton.
+The authoritative requirements are `prompts/features/01-site-build.md`; the conventions are `common.in/prompts/03-conventions.md`. This task is the worked example for the project skeleton.
 </note>
 
 ## TASK-FILES
