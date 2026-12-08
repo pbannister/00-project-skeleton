@@ -21,6 +21,8 @@ authoritative file governs (`common.in/prompts/01-contract.md` section 2).
   `common.in/prompts/features/`.
 - The state: `TODO.md` (status, not authorization).
 - The record forms: `common.in/records/README.md`.
+- The inherited documents: `common.in/documents/` (rationale and field lessons; they define no rule).
+- This project's own documents: `documents/`.
 
 ## Commands
 

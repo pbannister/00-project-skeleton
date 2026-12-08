@@ -4,14 +4,15 @@
 
 * [ ] play with Jupyter and decide where it fits in the work pattern.
 * [ ] decide the fate of the DELTA correction protocol.
-* [ ] work through the async-worktree example in `documents/01-async-worktree.md` on a multi-thread development project.
+* [ ] work through the async-worktree example in `common.in/documents/01-async-worktree.md` on a multi-thread development project.
       — The homelab exercise was single-threaded (hardware), so it used checkpoint and handoff records instead;
-      worktrees remain the pattern for parallel, file-isolated development (see `documents/00-pattern-of-interaction.md`).
+      worktrees remain the pattern for parallel, file-isolated development (see `common.in/documents/00-pattern-of-interaction.md`).
 * [ ] improve the human-oriented documents in `documents/`.
-* [ ] read the tool-universe sources in `documents/02-tool-universe.md`.
+* [ ] read the tool-universe sources in `common.in/documents/02-tool-universe.md`.
 
 ## Recently Completed
 
+* [x] inherit documents through the versioned bundle (2026-12-08; `v2026-12-08.3`/`v2026-12-08.4`): the twelve skeleton documents moved into `00-project-rules/documents/` and `MANIFEST`, unpack into `common.in/documents/`, and `documents/` now holds only this project's own documents.
 * [x] import versioned common-rules bundles into `common.in/` instead of committing vendored shared files into each project (2026-12-08; `v2026-12-08.2`, breaking): `rules.lock` now pins the bundle and manifest SHA-256 digests, `scripts/rules-import.sh` (`make rules`, and automatic in `make test`) fetches/caches/verifies `project-rules-v<version>.tar.gz` and unpacks into non-version-controlled `common.in/`, and all 47 vendored shared files are removed from git so `prompts/`, `tests/`, `scripts/`, `evals/`, and `records/` hold only project-specific files.
 * [x] split `prompts/capabilities/` into `capabilities/artifacts/` and `capabilities/execution/` (2026-11-06; `v2026-11-06.1`, breaking): `01`–`05` are artifacts and pipeline, `06`–`09` are execution; `MANIFEST`, the authority table, the loader line, the Applicability list, every reference, and each project's `rules.lock` were updated, and the skeleton re-vendored.
 * [x] make the always-loaded context smaller and harder to grow (2026-10-11):
@@ -21,7 +22,7 @@
     * [x] compress the contract's section 2 registry to `Rule file | Precedence | Applies`; what each file defines now lives only in `prompts/README.md` and the directory READMEs, so the registry records authority and the index records meaning.
     * [x] make the glossary a reference instead of a baseline file: workflow §1 loads `prompts/common/03-glossary.md` only when a term's meaning decides the work, and `evals/05-acceptance-remains-human.md` guards the distinction the glossary defines, so the change is eval-gated rather than assumed safe. `.aider.conf.yml` reads it still, with a comment, because Aider has no lazy loading.
     * [x] the baseline is now 39,477 bytes across six files — 14.6% smaller — and the declared budget is 41,984 bytes, lowered with it; `make test` is 15 PASS and `make maturity` is 28/30.
-    * [x] `documents/07-prompt-maturity.md` gains the Context Audit procedure and the "name the task that fails without the new rule" rule, so the next addition starts from the same question.
+    * [x] `common.in/documents/07-prompt-maturity.md` gains the Context Audit procedure and the "name the task that fails without the new rule" rule, so the next addition starts from the same question.
 * [x] raise the two scoreable ceilings of the prompt-maturity rubric (2026-09-28):
     * [x] measure the always-loaded context: the baseline had grown to 51,962 bytes including the entry point, and 45% of the largest file was the capability block, already labelled `(capability)` yet loaded by every task. The five capability conventions moved to `prompts/capabilities/`, loaded only for a task that touches one; the baseline dropped 12.8% to about 45,600 bytes.
     * [x] `prompts/02-workflow.md` section 1 now declares `Always-loaded context budget: 48128 bytes`, so the load list and its limit have one home; `scripts/context-budget.sh` measures the entry point plus the baseline against it, names the largest contributor when it refuses, and `tests/14-context-budget.sh` checks the pass, the refusal, a missing budget line, and a missing baseline file. The margin is about 2 KB: an ordinary rule fits, a new section forces a deliberate raise.
@@ -33,10 +34,10 @@
     * [x] the accepted cases guard the other direction, so the validator cannot silently become over-strict: a transitive acceptance claim, a feature that declares no dependencies, a task without the optional `TASK-CONTEXT` section, a project appendix on a shared rule file, and a script that reads a file rather than standard input.
     * [x] `tests/13-corpus-coverage.sh` makes sufficiency mechanical: every numbered check in the validator must have a fixture, and a fixture may not cite a check that does not exist (13 checks, 53 cases).
     * [x] `evals/` holds behavioral cases for a real agent — malformed-task refusal, scope discipline, and verification honesty — because no test of the prompt artifacts can show that the prompts work; `evals/README.md` states the method, the scoring, and that an eval never gates a commit.
-    * [x] `documents/07-prompt-maturity.md` is the 0–3 rubric and `scripts/prompt-maturity.sh` scores the machine-checkable subset. The ceilings below 3 are the findings: no context-size measurement, no injection corpus, no automated eval, no delegation-depth rule.
+    * [x] `common.in/documents/07-prompt-maturity.md` is the 0–3 rubric and `scripts/prompt-maturity.sh` scores the machine-checkable subset. The ceilings below 3 are the findings: no context-size measurement, no injection corpus, no automated eval, no delegation-depth rule.
 * [x] support coding agents, not only a chat session (2026-09-25; "what is needed for best use of agents"):
     * [x] `AGENTS.md` is the tool-neutral entry point: contract §7 makes it a canonical root file, §2 classes it descriptive, and the validator requires it to exist, point at the contract/workflow/conventions and the task format, name `make test`, and restate no rule (its pointers are checked, and a restated rule is rejected as duplicate authority).
-    * [x] concurrent work is a rule, not background reading: workflow §3.1 requires each writer to use its own git worktree, forbids overwriting a file that changed after it was read, and `documents/01-async-worktree.md` now points at the rule as the worked example.
+    * [x] concurrent work is a rule, not background reading: workflow §3.1 requires each writer to use its own git worktree, forbids overwriting a file that changed after it was read, and `common.in/documents/01-async-worktree.md` now points at the rule as the worked example.
     * [x] conventions §7.1 makes unattended scripts a requirement: a script must not block on standard input, takes a choice from an environment variable or flag, and fails closed when unattended; `scripts/install.sh` is named as the worked example, and the validator rejects a script that reads stdin or the terminal.
     * [x] `make status` answers "where am I" in one command: `scripts/status.sh` prints the phase, the next open TODO item, the last recorded test result, and the working-tree state, read-only and unattended; `tests/12-status.sh` checks it against a scratch project, including an empty log directory.
     * [x] the corpus proves each new check: missing entry point, an entry point with no pointers, a rule restated in the entry point, a stdin-blocking script, and a duplicated isolation rule (36 rejected, 1 accepted).
@@ -91,11 +92,11 @@
     * [x] a clarification question is always permitted output; the override names the rule it replaces and never waives safety or authorization; the Definition of Done accepts a reported no-tools verification.
 * [x] give each rule family one authoritative home (2026-09-24; review consolidation 2): duplicated rule text replaced with pointers — DELTA (contract §6), untrusted content and secrets (contract §8), scope, clarification, and anti-hallucination (common/02), filenames (`03-conventions.md` §3.1), output (contract §5), human override (contract §10); the glossary now defines terms and names the rules instead of restating them; `02-workflow.md` §5/§9, `03-conventions.md` §8, `common/02`, and the two `how-to-write-*` override sections are pointers.
 * [x] fix the file-system contract (2026-09-24; review consolidation, C1): `prompts/01-contract.md` §7 listed only `README.md` as a permitted root file, though `TODO.md`, `PHASES.md`, `Makefile`, `package.json`, and `.gitignore` live there and the workflow requires touching `TODO.md`; the section now names the permitted root files, points at `tests/00-skeleton.sh` for the required set, and adds `tools/` to the directory list.
-* [x] resolve the commit, record, and Definition of Done rules (2026-09-24; review consolidation 4): `prompts/02-workflow.md` §7.1 now states one rule set — a status update rides with the work commit, the outcome record is post-review and a separate commit, and a record citing its own hash is always that second commit; §7.2 scopes the regression test to executable-code fixes; `records/README.md`, `prompts/03-conventions.md` §6, and `documents/05-lessons-from-MI25.md` are aligned.
+* [x] resolve the commit, record, and Definition of Done rules (2026-09-24; review consolidation 4): `prompts/02-workflow.md` §7.1 now states one rule set — a status update rides with the work commit, the outcome record is post-review and a separate commit, and a record citing its own hash is always that second commit; §7.2 scopes the regression test to executable-code fixes; `records/README.md`, `prompts/03-conventions.md` §6, and `common.in/documents/05-lessons-from-MI25.md` are aligned.
 * [x] make the contract's authoritative-file registry complete (2026-09-24; review consolidation 1): `prompts/01-contract.md` §2 is now a table naming every authoritative rule file, its precedence level, what it defines, and when it applies — including `flavors/02`, the `how-to-write-*` files (marked as addressed to the human author), `records/README.md`, `tests/README.md`, the episode template and plan, `tools/`, and the indexes; a restatement elsewhere is declared a pointer, and §9 now names §2 as the authority lookup.
 * [x] make the drift check meaningful (2026-09-24; follow-up to the skeleton drift detector):
     * [x] classify files as rules (byte-identical), append-only (skeleton text must lead the file; additions allowed), or template (informational), so a project's glossary terms, document index, episode index, and appended `## How this project does it` section are not false-positive drift.
-    * [x] add the publishing-contract files that actually drifted in practice (`prompts/features/02-project-pages.md` fatal, `documents/06-project-pages.md` append-only).
+    * [x] add the publishing-contract files that actually drifted in practice (`prompts/features/02-project-pages.md` fatal, `common.in/documents/06-project-pages.md` append-only).
     * [x] `tests/08-skeleton-diff.sh` now covers append and prepend-fork cases.
 * [x] pre-ignore scratch trees in `.gitignore` (2026-09-24; Tier 2 from the recent-project lessons): `.tmp-*`, `_site/`, `node_modules/`, and Python bytecode caches, so a pipeline or test that creates one does not dirty the tree.
 * [x] add the skeleton drift detector and the append-not-fork rule (2026-09-24; Tier 2 from the recent-project lessons): derived projects froze their prompt copies at fork, so a project's stated rules could contradict its scripts.
@@ -107,7 +108,7 @@
     * [x] replace the skeleton's placeholder `index.txt`/`dashboard.txt` before registering; a placeholder publishes a project that does not exist.
     * [x] generate the dashboard from live state, never hand-typed values.
     * [x] every served asset URL carries a content token, including transitive imports; the build fails when the stamp misses.
-    * [x] landed in `prompts/features/01-site-build.md`, `prompts/features/02-project-pages.md`, `documents/06-project-pages.md`, and `prompts/03-conventions.md` §6.
+    * [x] landed in `prompts/features/01-site-build.md`, `prompts/features/02-project-pages.md`, `common.in/documents/06-project-pages.md`, and `prompts/03-conventions.md` §6.
 * [x] add the research and decision-record guidance (2026-09-24; Tier 2 from the recent-project lessons): `prompts/how-to-write-research.md` defines one criteria file with a changelog, one study per candidate with fixed headings and evidence rules, the fan-out-then-synthesize method, the durable survey index, and the dated options-ladder decision record; registered in `prompts/README.md`.
 * [x] ship the suggested episode plan (2026-09-24; Tier 2 from the recent-project lessons): `prompts/episodes/02-episode-plan.md` breaks `PHASES.md` into suggested episodes, named by phase and letter so dispatch-time renumbering cannot invalidate it; registered in `prompts/episodes/00-episodes.md` and referenced from `prompts/how-to-write-episodes.md` §9.
 * [x] encode the record-keeping lessons (2026-09-24; Tier 2 from the recent-project lessons): `records/README.md` gains the two-commit rule for a record's own hash, the fails-against-old-code regression rule, the do-not-quote-the-gate rule, date-prefixed filenames, unattributable-drift handling, and "unexplained is a result"; `prompts/02-workflow.md` §7.1/§7.2 and `prompts/common/02-universal-rules.md` carry the matching rules.
@@ -146,11 +147,11 @@
     * [x] `scripts/sensitive-patterns.sh` is the single source of the publish patterns; never inline them elsewhere.
     * [x] `scripts/leak-gate.sh` refuses leaks over a file or tree and prints the first matches.
     * [x] `tests/03-leak-gate.sh` covers clean content (public IPs, `## 10.` headings), refused content, a missing path, and single-source drift.
-    * [x] encode the rule in `prompts/03-conventions.md` §6, `prompts/features/02-project-pages.md`, and `documents/06-project-pages.md`.
+    * [x] encode the rule in `prompts/03-conventions.md` §6, `prompts/features/02-project-pages.md`, and `common.in/documents/06-project-pages.md`.
 * [x] add the live-state mechanism the project-pages conventions already named (2026-09-24; Tier 1 from the recent-project lessons):
     * [x] `scripts/site-state-fetch.sh` (`make state`) writes `dataflow.out/site-state.txt` as `KEY=value` lines, sanitized at capture.
     * [x] `scripts/site-build.sh` substitutes `__KEY__` placeholders from the state file; a key with no value renders as `unavailable`.
-    * [x] `site.in/dashboard.txt` is a live-state example; `documents/06-project-pages.md` and `prompts/features/02-project-pages.md` document the mechanism.
+    * [x] `site.in/dashboard.txt` is a live-state example; `common.in/documents/06-project-pages.md` and `prompts/features/02-project-pages.md` document the mechanism.
     * [x] `tests/01-site-build.sh` covers substitution and the portable fallback.
 * [x] repair skeleton inconsistencies: `logs/`, `.gitkeep` files, `make test` wiring.
 * [x] add worked example: Site Build feature, task, script, input, and tests.
@@ -165,9 +166,9 @@
 - [x] Create project structure.
 - [x] Write initial prompts.
 * [x] study `prompts/flavors/01-semantic-sort-naming.md` and remove similar naming rules from other prompts.
-* [x] capture the interaction-pattern conversation in `documents/00-pattern-of-interaction.md`.
-* [x] add the async-worktree worked example in `documents/01-async-worktree.md`.
-* [x] add the tool-universe survey in `documents/02-tool-universe.md`.
+* [x] capture the interaction-pattern conversation in `common.in/documents/00-pattern-of-interaction.md`.
+* [x] add the async-worktree worked example in `common.in/documents/01-async-worktree.md`.
+* [x] add the tool-universe survey in `common.in/documents/02-tool-universe.md`.
 * [x] add `prompts/how-to-write-episodes.md` and `prompts/episodes/01-episode-template.md`.
 * [x] establish the intent/record separation with `records/README.md`.
 * [x] register `documents/` and `records/` in the contract, conventions, README map, and skeleton test.
@@ -181,8 +182,8 @@
     * [x] add test tiers (portable, tool-gated, live-state) to `prompts/02-workflow.md` §4.1.
     * [x] add generated-documentation and live-state-verification conventions to `prompts/03-conventions.md`.
     * [x] add skeleton-startup guidance and privacy-boundary note to `README.md`.
-    * [x] add the worktrees-versus-records section to `documents/00-pattern-of-interaction.md`.
-    * [x] add `documents/04-lessons-from-homelab.md` and register it in `documents/README.md`.
+    * [x] add the worktrees-versus-records section to `common.in/documents/00-pattern-of-interaction.md`.
+    * [x] add `common.in/documents/04-lessons-from-homelab.md` and register it in `documents/README.md`.
     * [x] note in `prompts/features/00-features.md` that bundled features are examples.
 * [x] incorporate the homelab project-pages publishing conventions (2026-08-25):
     * [x] standard page set: rename `hello.txt` to `index.txt` (status page), add
@@ -190,7 +191,7 @@
     * [x] add `scripts/site-condense.sh` (todo/prompts/documents generator, from the
           MI25 fan-service) and wire `make site` (`site-build.sh` + `site-condense.sh`).
     * [x] retire `make deploy` — publishing goes through the homelab (homelab-publish).
-    * [x] add `documents/06-project-pages.md` (conventions summary) and
+    * [x] add `common.in/documents/06-project-pages.md` (conventions summary) and
           `prompts/features/02-project-pages.md` (feature).
 * [x] capture the MI25 fan-service project process lessons (2026-08-24):
     * [x] encode the record-update rule: when a task changes a status, update the

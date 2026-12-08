@@ -1,7 +1,7 @@
 #!/bin/sh
 #
 # prompt-maturity.sh: score the machine-checkable part of the prompt-maturity
-# rubric in documents/07-prompt-maturity.md.
+# rubric in common.in/documents/07-prompt-maturity.md.
 #
 # Usage: prompt-maturity.sh [PROJECT_DIR]
 set -eu
@@ -126,5 +126,5 @@ report 'parallel work' "$score_parallel" 3 \
     'worktree isolation plus the delegation-authority rule'
 
 echo "prompt-maturity: $score/$max"
-echo 'prompt-maturity: a ceiling below 3 is the finding; see documents/07-prompt-maturity.md'
+echo 'prompt-maturity: a ceiling below 3 is the finding; see common.in/documents/07-prompt-maturity.md'
 exit 0

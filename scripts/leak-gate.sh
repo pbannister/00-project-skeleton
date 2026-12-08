@@ -2,7 +2,7 @@
 #
 # leak-gate.sh: refuse sensitive content in files or a generated tree.
 #
-# The gate runs before publishing (see documents/06-project-pages.md,
+# The gate runs before publishing (see common.in/documents/06-project-pages.md,
 # "Sanitization"). The homelab re-runs its own gate at publish time; this is
 # the project-side check so a leak is caught in the sandbox.
 #

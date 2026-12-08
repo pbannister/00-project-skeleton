@@ -6,7 +6,7 @@ Live state from the owning host, captured by <code>scripts/site-state-fetch.sh</
 values are <code>__KEY__</code> placeholders; a key with no value renders as
 <code>unavailable</code>, so the pages still build on a host where the project
 is not installed. A real project extends the fetch script with the values its
-dashboard shows. See <code>documents/06-project-pages.md</code>.
+dashboard shows. See <code>common.in/documents/06-project-pages.md</code>.
 </p>
 
 <table>

@@ -16,7 +16,7 @@ The mandatory load order is in `common.in/prompts/02-workflow.md` section 1:
 Human contributors should begin by reading:
 
 - `common.in/prompts/README.md` (run `make rules` or `make test` first on a fresh checkout)
-- `documents/README.md`
+- `common.in/documents/README.md` (the inherited documents; `documents/README.md` indexes this project's own)
 
 Note there are rules meant only to constrain Aider behavior:
 
@@ -31,6 +31,7 @@ The directories and their purposes are listed in `common.in/prompts/01-contract.
 - `README.md` is the project overview.
 - `AGENTS.md` is the coding-agent entry point; it points at `common.in/prompts/` and `prompts/` and defines no rule.
 - `rules.lock` pins the versioned shared-rules bundle unpacked into `common.in/` by `scripts/rules-import.sh`.
+- `common.in/documents/` holds the inherited documents; `documents/` holds this project's own.
 - `TODO.md` tracks pending and completed project tasks.
 - `common.in/evals/README.md` describes the behavioral evaluation cases, scored by hand.
 - `tools/aider-rules.md` is used only with Aider.
@@ -60,7 +61,7 @@ The repository includes one worked example that exercises the whole workflow:
 - A project derived from this skeleton publishes the standard page set
   (status, dashboard, condensed todo/prompts/documents) per
   `common.in/prompts/features/02-project-pages.md` and
-  `documents/06-project-pages.md`.
+  `common.in/documents/06-project-pages.md`.
 - `make site` builds the full set (`scripts/site-build.sh` +
   `scripts/site-condense.sh`).
 - Publishing goes through the homelab project (homelab-publish): the project
@@ -78,7 +79,7 @@ The repository includes one worked example that exercises the whole workflow:
 - Use records for outcomes, incidents, and handoffs; see `common.in/records/README.md`.
 - Choose the concurrency model: git worktrees for parallel multi-thread development, checkpoint and handoff records for serial work against live systems.
 - Delete this "Starting a New Project from this Skeleton" section from the derived project; it does not apply there.
-- See `documents/04-lessons-from-homelab.md` for the lessons that shaped these rules.
+- See `common.in/documents/04-lessons-from-homelab.md` for the lessons that shaped these rules.
 
 ## Keeping Current with Shared Rules
 
