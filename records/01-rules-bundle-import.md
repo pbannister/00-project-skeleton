@@ -17,3 +17,8 @@ Refactored `00-project-skeleton` from tracking 47 vendored copies of shared rule
 ## Commits
 
 - `1d83d42` feat: import versioned shared-rules bundles into rules.out/
+- `8eb9c71` refactor: rename imported rules directory from rules.out/ to common.in/
+
+## Correction (2026-12-08)
+
+Renamed the non-version-controlled directory for imported common rules from `rules.out/` to `common.in/` (`v2026-12-08.2`), reflecting that the bundle is an imported input of common rules rather than generated project output; verified 2026-12-08 (`14/14 PASS`).
