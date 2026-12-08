@@ -26,3 +26,7 @@ The skeleton keeps one document of its own, `documents/README.md`, which indexes
 ## Follow-up (2026-12-08): the context budget counts local rules
 
 `scripts/context-budget.sh` measured only the common baseline and `AGENTS.md`, so a project's own always-applied rules were invisible to it. `v2026-12-08.5` states that the budget covers the entry point, the common baseline, and `prompts/[12][0-9]-*.md`, and the script now counts those files and accepts a local limit in `prompts/10-project.md`. Verified 2026-12-08: `make context` reports `47005/48128 bytes`; `make test` 14 of 14 passed.
+
+## Follow-up (2026-12-08): per-layer feature numbering
+
+Moving the shared features into `common.in/` left gaps in a project's local feature numbering. `v2026-12-08.6` makes feature numbers unique per layer, and `v2026-12-08.7` makes the validator fixture independent of a project's numbering. The skeleton has one local feature (`01-site-build.md`), so it needed no renumbering; `linux-wm-configure` renumbered its local documents and features.
