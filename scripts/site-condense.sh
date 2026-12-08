@@ -168,7 +168,7 @@ first_heading() {
 }
 
 # flat_name: turn a repo-relative path into a flat output basename,
-# e.g. prompts/common/01-universal-rules.md -> prompts-common-02-universal-rules
+# e.g. prompts/common/03-glossary.md -> prompts-common-03-glossary
 flat_name() {
     printf '%s' "$1" | sed 's/\.md$//; s|/|-|g'
 }
@@ -192,14 +192,16 @@ publish_tree() {
 
 # map_tree: emit an index page (title) listing DIR's files grouped by
 # directory, each with a one-line purpose and a link to its full-text page.
-# Usage: map_tree TITLE DIR OUTPUT_FILE
+# Usage: map_tree TITLE DIR OUTPUT_FILE [SUBTITLE_HTML]
 map_tree() {
     title=$1
     dir=$2
     output=$3
+    subtitle=${4:-}
     tmp_index=$(mktemp)
     {
         echo "<h1>$title</h1>"
+        [ -n "$subtitle" ] && printf '%s\n' "$subtitle"
         if [ -d "$dir" ]; then
             prev_dir=""
             for file in $(find "$dir" -name '*.md' -type f | sort); do
@@ -325,7 +327,14 @@ page 'Todo' "$tmp_todo" "$DIRECTORY_OUTPUT/todo.html"
 rm -f "$tmp_todo"
 
 # --- prompts.html / documents.html / records.html + full-text pages ---------
-map_tree 'Prompts' "$REPOSITORY_ROOT/prompts" "$DIRECTORY_OUTPUT/prompts.html"
+prompts_note=''
+if [ -f "$REPOSITORY_ROOT/rules.lock" ]; then
+    pinned_rules=$(sed -n 's/^version = //p' "$REPOSITORY_ROOT/rules.lock" | head -n 1 | tr -d '[:space:]')
+    if [ -n "$pinned_rules" ]; then
+        prompts_note="<p>Shared rules: pinned to <code>00-project-rules</code> v$(printf '%s' "$pinned_rules" | html_escape) (<code>rules.lock</code>, unpacked into <code>rules.out/</code>). Project-specific prompts are listed below.</p>"
+    fi
+fi
+map_tree 'Prompts' "$REPOSITORY_ROOT/prompts" "$DIRECTORY_OUTPUT/prompts.html" "$prompts_note"
 publish_tree "$REPOSITORY_ROOT/prompts"
 map_tree 'Documents' "$REPOSITORY_ROOT/documents" "$DIRECTORY_OUTPUT/documents.html"
 publish_tree "$REPOSITORY_ROOT/documents"

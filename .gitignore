@@ -4,11 +4,13 @@
 .aider.tags.cache.*
 dataflow.out/*
 logs/*
+rules.out/*
 site.out/*
 tests.out/*
 
 !dataflow.out/.gitkeep
 !logs/.gitkeep
+!rules.out/.gitkeep
 !site.out/.gitkeep
 !tests.out/.gitkeep
 

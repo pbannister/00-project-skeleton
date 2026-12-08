@@ -4,16 +4,17 @@
 #	This Makefile is the human-facing driver.
 #	Each rule calls the appropriate tool instead of reimplementing work:
 #		all:    the project's primary artifact (a cheap no-op when current)
+#		rules:  sh scripts/rules-import.sh (unpack pinned shared rules into rules.out/)
 #		build:  sh scripts/site-build.sh
 #		site:   sh scripts/site-build.sh + sh scripts/site-condense.sh
-#		        (the standard page set; see prompts/features/02-project-pages.md)
+#		        (the standard page set; see rules.out/prompts/features/02-project-pages.md)
 #		state:  sh scripts/site-state-fetch.sh (refresh the live state file;
 #		        run on the owning host)
 #		check:  validate generated output (the leak gate over site.out/);
 #		        a pipeline project extends this with its own validation mode
 #		release: sh scripts/release-package.sh (the files a release publishes)
-#		clean:  rm -rf generated output (keeps .gitkeep placeholders)
-#		test:   npm test
+#		clean:  rm -rf generated and imported output (keeps .gitkeep placeholders)
+#		test:   npm test (imports rules.out/ if needed, then runs project + shared tests)
 #		deploy: RETIRED - all publishing to labs.bannister.us goes through
 #		        the homelab project (homelab-publish; see the homelab's
 #		        documents/09-project-pages-conventions.md). This target
@@ -23,10 +24,13 @@
 #	A data pipeline names each rule for the file it produces, adds an `all`
 #	target that is a cheap no-op when current, keeps work products unless
 #	`--refresh` is asked for, and preserves raw caches; see
-#	prompts/03-conventions.md 6.3.
+#	rules.out/prompts/capabilities/artifacts/03-generated-data-products.md.
 #
 
 all: build
+
+rules:
+	sh scripts/rules-import.sh
 
 build:
 	sh scripts/site-build.sh
@@ -54,7 +58,8 @@ release:
 	sh scripts/release-package.sh
 
 clean:
-	rm -rf dataflow.out/* site.out/* logs/*
+	rm -rf dataflow.out/* site.out/* logs/* rules.out/* rules.out/.[!.]*
+	touch rules.out/.gitkeep
 
 test:
 	npm test
@@ -67,4 +72,4 @@ deploy:
 install:
 	@echo '==== No install yet defined'
 
-.PHONY: all build site state status maturity context check release clean test deploy install
+.PHONY: all rules build site state status maturity context check release clean test deploy install

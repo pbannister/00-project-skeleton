@@ -1,4 +1,8 @@
 # Episode Index
 
-- `01-episode-template.md` — the canonical episode template.
-- `02-episode-plan.md` — a seed list of suggested episodes.
+Shared templates live in the imported bundle:
+
+- `rules.out/prompts/episodes/01-episode-template.md` — the canonical episode template.
+- `rules.out/prompts/episodes/02-episode-plan.md` — a seed list of suggested episodes.
+
+Dispatched project episodes live here in `prompts/episodes/`.

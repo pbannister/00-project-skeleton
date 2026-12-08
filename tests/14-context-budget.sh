@@ -28,14 +28,14 @@ make_file() {
     head -c "$2" /dev/zero | tr '\0' 'x' > "$1"
 }
 
-FILE_WORKFLOW="$DIRECTORY_ROOT/prompts/02-workflow.md"
-make_file "$DIRECTORY_ROOT/prompts/01-contract.md" 100
+FILE_WORKFLOW="$DIRECTORY_ROOT/rules.out/prompts/02-workflow.md"
+make_file "$DIRECTORY_ROOT/rules.out/prompts/01-contract.md" 100
 make_file "$DIRECTORY_ROOT/AGENTS.md" 20
 
 # The budget is a fixed-width placeholder, so substituting a real number does
 # not change the size of the workflow file the script measures.
 write_workflow() {
-    mkdir -p "$DIRECTORY_ROOT/prompts"
+    mkdir -p "$DIRECTORY_ROOT/rules.out/prompts"
     cat > "$FILE_WORKFLOW" <<'EOF'
 # LLM Workflow
 
@@ -43,8 +43,8 @@ write_workflow() {
 
 Always load the mandatory baseline in this order before executing a task:
 
-- `prompts/01-contract.md`
-- `prompts/02-workflow.md`
+- `rules.out/prompts/01-contract.md`
+- `rules.out/prompts/02-workflow.md`
 
 Always-loaded context budget: 000400 bytes — the entry point plus this baseline.
 
@@ -59,7 +59,7 @@ set_budget() {
 }
 
 write_workflow
-total=$(cat "$FILE_WORKFLOW" "$DIRECTORY_ROOT/prompts/01-contract.md" \
+total=$(cat "$FILE_WORKFLOW" "$DIRECTORY_ROOT/rules.out/prompts/01-contract.md" \
     "$DIRECTORY_ROOT/AGENTS.md" | wc -c | tr -d ' ')
 
 # 1. A budget with headroom passes.
@@ -90,7 +90,7 @@ printf '%s\n' "$output_budget" | grep -qF 'declares no' \
     || fail "the missing budget is not reported: $output_budget"
 
 # 4. A missing baseline file fails loudly.
-write_workflow; rm "$DIRECTORY_ROOT/prompts/01-contract.md"
+write_workflow; rm "$DIRECTORY_ROOT/rules.out/prompts/01-contract.md"
 if output_budget=$(sh "$SCRIPT_BUDGET" "$DIRECTORY_ROOT" 2>&1 </dev/null); then
     fail 'a missing baseline file was accepted'
 fi
