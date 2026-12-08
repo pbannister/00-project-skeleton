@@ -22,3 +22,7 @@ The skeleton keeps one document of its own, `documents/README.md`, which indexes
 
 - `5f4573c` feat: inherit documents through the versioned bundle in common.in/documents/
 - `7cdd172` chore: raise the always-loaded context budget to 47 KiB
+
+## Follow-up (2026-12-08): the context budget counts local rules
+
+`scripts/context-budget.sh` measured only the common baseline and `AGENTS.md`, so a project's own always-applied rules were invisible to it. `v2026-12-08.5` states that the budget covers the entry point, the common baseline, and `prompts/[12][0-9]-*.md`, and the script now counts those files and accepts a local limit in `prompts/10-project.md`. Verified 2026-12-08: `make context` reports `47005/48128 bytes`; `make test` 14 of 14 passed.
